@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Side A / Side B — Warm Studio Palette */
+    --background: 28 15% 8%;
+    --foreground: 38 20% 92%;
+
+    --card: 28 12% 12%;
+    --card-foreground: 38 20% 92%;
+
+    --popover: 28 12% 12%;
+    --popover-foreground: 38 20% 92%;
+
+    /* Warm amber — Side A */
+    --primary: 35 85% 58%;
+    --primary-foreground: 28 15% 8%;
+
+    /* Muted warm gray */
+    --secondary: 28 10% 18%;
+    --secondary-foreground: 38 15% 75%;
+
+    --muted: 28 10% 15%;
+    --muted-foreground: 38 10% 52%;
+
+    /* Tape teal — Side B */
+    --accent: 175 45% 42%;
+    --accent-foreground: 38 20% 92%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 38 20% 92%;
+
+    --border: 28 10% 20%;
+    --input: 28 10% 18%;
+    --ring: 35 85% 58%;
+
+    --radius: 0.75rem;
+
+    /* Custom brand tokens */
+    --side-a: 35 85% 58%;
+    --side-b: 175 45% 42%;
+    --tape-warm: 28 40% 22%;
+    --tape-dark: 28 15% 6%;
+    --surface-raised: 28 12% 14%;
+    --surface-sunken: 28 15% 6%;
+    --glow-a: rgba(230, 168, 80, 0.12);
+    --glow-b: rgba(58, 168, 152, 0.12);
+
+    --font-syne: 'Syne', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-syne);
+  }
+}
+
+@layer utilities {
+  .font-syne { font-family: var(--font-syne); }
+  .font-inter { font-family: var(--font-inter); }
+
+  .side-a-glow { box-shadow: 0 0 40px var(--glow-a); }
+  .side-b-glow { box-shadow: 0 0 40px var(--glow-b); }
+
+  .tape-texture {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.015) 2px,
+      rgba(255,255,255,0.015) 4px
+    );
+  }
+
+  .route-line {
+    background: linear-gradient(
+      to right,
+      hsl(var(--side-a)),
+      hsl(var(--side-b))
+    );
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl;
+  }
+
+  .text-gradient-ab {
+    background: linear-gradient(135deg, hsl(var(--side-a)), hsl(var(--side-b)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
